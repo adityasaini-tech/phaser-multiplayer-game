@@ -1,0 +1,209 @@
+@import url("https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Grotesk:wght@400;500;700&display=swap");
+
+:root {
+  --bg-deep: #06131f;
+  --bg-mid: #0d2234;
+  --panel: rgba(8, 26, 42, 0.86);
+  --line: rgba(112, 211, 255, 0.4);
+  --text: #e9fbff;
+  --accent: #63e1ff;
+  --warning: #ffbe7a;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--text);
+  font-family: "Space Grotesk", "Segoe UI", sans-serif;
+  background:
+    radial-gradient(1200px 550px at 15% 5%, #1f4a65 0%, transparent 55%),
+    radial-gradient(900px 450px at 85% 100%, #203659 0%, transparent 50%),
+    linear-gradient(150deg, var(--bg-deep), var(--bg-mid));
+}
+
+#app {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+}
+
+#game-root {
+  position: absolute;
+  inset: 0;
+}
+
+#game-root canvas {
+  width: 100%;
+  height: 100%;
+}
+
+.panel {
+  position: absolute;
+  z-index: 5;
+  top: 50%;
+  left: 50%;
+  width: min(90vw, 420px);
+  transform: translate(-50%, -50%);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 22px 20px;
+  backdrop-filter: blur(8px);
+  box-shadow: 0 18px 40px rgba(2, 10, 18, 0.5);
+}
+
+.panel h1 {
+  margin: 0;
+  font-family: "Bebas Neue", "Impact", sans-serif;
+  letter-spacing: 2px;
+  font-size: 2.5rem;
+}
+
+.subtitle {
+  margin: 4px 0 14px;
+  color: rgba(233, 251, 255, 0.88);
+}
+
+#join-form {
+  display: grid;
+  gap: 10px;
+}
+
+label {
+  display: grid;
+  gap: 6px;
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+input {
+  width: 100%;
+  border: 1px solid #5a8aa8;
+  border-radius: 10px;
+  background: rgba(2, 19, 31, 0.85);
+  color: var(--text);
+  padding: 10px 12px;
+  font-family: inherit;
+  font-size: 0.96rem;
+}
+
+button {
+  margin-top: 2px;
+  border: 0;
+  border-radius: 10px;
+  padding: 11px 12px;
+  color: #042134;
+  font-family: inherit;
+  font-weight: 700;
+  font-size: 1rem;
+  background: linear-gradient(120deg, #8be8ff, #57cdff);
+  cursor: pointer;
+}
+
+button:hover {
+  filter: brightness(1.04);
+}
+
+#status-line {
+  margin: 12px 2px 0;
+  font-size: 0.88rem;
+  color: var(--warning);
+}
+
+#global-count {
+  margin: 12px 2px 2px;
+  font-size: 0.88rem;
+  color: rgba(173, 233, 255, 0.94);
+}
+
+#hud {
+  position: absolute;
+  z-index: 3;
+  top: 12px;
+  left: 12px;
+  right: 12px;
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  pointer-events: none;
+}
+
+.hud-top,
+.hud-bottom {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  padding: 8px 12px;
+  background: rgba(4, 22, 33, 0.7);
+  border: 1px solid rgba(89, 165, 214, 0.4);
+  border-radius: 10px;
+  font-size: 0.85rem;
+  backdrop-filter: blur(6px);
+}
+
+#scoreboard {
+  position: absolute;
+  z-index: 4;
+  top: 82px;
+  right: 12px;
+  width: min(34vw, 220px);
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(89, 165, 214, 0.4);
+  background: rgba(4, 22, 33, 0.75);
+  backdrop-filter: blur(8px);
+  font-size: 0.9rem;
+}
+
+#scoreboard h2 {
+  margin: 0 0 8px;
+  font-family: "Bebas Neue", "Impact", sans-serif;
+  letter-spacing: 1.4px;
+  font-size: 1.3rem;
+  font-weight: 400;
+}
+
+#scoreboard .entry {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 5px 0;
+  border-bottom: 1px solid rgba(101, 185, 236, 0.16);
+}
+
+#scoreboard .entry:last-child {
+  border-bottom: 0;
+}
+
+.hidden {
+  display: none !important;
+}
+
+@media (max-width: 720px) {
+  #hud {
+    flex-direction: column;
+    left: 8px;
+    right: 8px;
+    top: 8px;
+  }
+
+  .hud-top,
+  .hud-bottom {
+    width: fit-content;
+    max-width: 100%;
+    flex-wrap: wrap;
+  }
+
+  #scoreboard {
+    top: auto;
+    right: 8px;
+    left: 8px;
+    bottom: 10px;
+    width: auto;
+  }
+}

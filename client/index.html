@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Phaser Multiplayer Assignment</title>
+  </head>
+  <body>
+    <div id="app">
+      <section id="join-screen" class="panel">
+        <h1>Arena Sync</h1>
+        <p class="subtitle">Join a room and play with another browser instantly.</p>
+        <form id="join-form">
+          <label>
+            Name
+            <input id="name-input" maxlength="16" value="Player" />
+          </label>
+          <label>
+            Room ID
+            <input id="room-input" maxlength="24" value="MAIN" />
+          </label>
+          <button id="join-btn" type="submit">Join Game</button>
+        </form>
+        <p id="global-count">Online now: -</p>
+        <p id="status-line">Not connected</p>
+      </section>
+
+      <section id="hud" class="hidden">
+        <div class="hud-top">
+          <span id="room-label">Room: -</span>
+          <span id="player-count">Players: 0</span>
+        </div>
+        <div class="hud-bottom">
+          <span>Move: WASD / Arrows</span>
+          <span>Shoot: Hold SPACE or Mouse</span>
+          <span>Dash: Hold SHIFT</span>
+        </div>
+      </section>
+
+      <aside id="scoreboard" class="hidden"></aside>
+      <div id="game-root"></div>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
