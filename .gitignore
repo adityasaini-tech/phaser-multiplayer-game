@@ -4,3 +4,9 @@ server/node_modules
 client/dist
 .env
 *.log
+
+# wrangler files
+.wrangler
+.dev.vars*
+!.dev.vars.example
+!.env.example
